@@ -1,0 +1,137 @@
+{
+  "id": "orrery",
+  "title": "The Orrery",
+  "goal": "empty_armature",
+  "seed": 2331,
+  "story": {
+    "title": "Fragment II — The Seventh Wanderer",
+    "text": "Under the spinning planets, a journal page, water-stained: 'They laughed at my seventh wanderer. No glass on earth has seen it, they said. But I have heard it — every mechanism has a resonance, and the heavens are a mechanism. I am building something that listens. When it is finished I will go to where the sky is honest. — A.V.' The page is dated three days before the workshop was found locked from the inside."
+  },
+  "nodes": [
+    {
+      "id": "plaque",
+      "type": "clue",
+      "requires": [],
+      "name": "Dedication plaque",
+      "desc": "'To the Royal Society, who would not listen — six wanderers you count, but I have heard the seventh.' One armature of the orrery ends in an empty claw."
+    },
+    {
+      "id": "base_drawer",
+      "type": "mechanism",
+      "kind": "slide",
+      "requires": [],
+      "name": "Base drawer",
+      "desc": "A hairline rectangle in the brass base, flush but not seamless.",
+      "hints": [
+        "The base is too deep to be solid.",
+        "There's a hairline seam in the brass base — a drawer with no handle.",
+        "Drag the rectangular seam on the base outward. The drawer slides free."
+      ]
+    },
+    {
+      "id": "bronze_lens",
+      "type": "item",
+      "requires": ["base_drawer"],
+      "name": "Bronze-rimmed lens",
+      "desc": "A small lens in a bronze rim, cloudy until tilted to the light."
+    },
+    {
+      "id": "eyepiece",
+      "type": "mechanism",
+      "kind": "apply",
+      "item": "bronze_lens",
+      "requires": ["bronze_lens"],
+      "name": "Empty eyepiece",
+      "desc": "A sighting tube mounted on the column, its lens socket empty.",
+      "hints": [
+        "The orrery was built to be looked through, not just at.",
+        "The sighting tube on the column is missing its lens. You have one.",
+        "Select the bronze lens and tap the empty eyepiece tube on the column."
+      ]
+    },
+    {
+      "id": "etched_orbits",
+      "type": "clue",
+      "requires": ["eyepiece"],
+      "name": "Through the eyepiece",
+      "desc": "Through the lens, faint etchings ride each orbital ring — invisible to the naked eye. Roman numerals: VII on the innermost ring, II on the middle, V on the outer. 7 — 2 — 5."
+    },
+    {
+      "id": "ring_dials",
+      "type": "mechanism",
+      "kind": "dial",
+      "code": [7, 2, 5],
+      "codeClues": ["etched_orbits"],
+      "requires": ["etched_orbits"],
+      "name": "Orbital rings",
+      "desc": "The three engraved rings rotate by hand, each with a pointer and ten graduations.",
+      "hints": [
+        "The rings turn. The lens showed you why.",
+        "Each ring carries an etched numeral only the lens reveals. Match pointer to number.",
+        "Rotate the rings to 7 (inner), 2 (middle), 5 (outer)."
+      ]
+    },
+    {
+      "id": "planet_half_a",
+      "type": "item",
+      "requires": ["ring_dials"],
+      "name": "Hemisphere of jade",
+      "desc": "A hatch in the column clicked open: half a small planet, jade, hollow, its equator threaded."
+    },
+    {
+      "id": "underside_map",
+      "type": "clue",
+      "requires": [],
+      "name": "Star map underside",
+      "desc": "Engraved beneath the base, a constellation — and a sightline note: 'Seen only by one who stands east of the column and looks down the slope of heaven.'"
+    },
+    {
+      "id": "constellation",
+      "type": "mechanism",
+      "kind": "alignment",
+      "requires": ["underside_map", "ring_dials"],
+      "target": [1, 0.35, 0.6],
+      "name": "The constellation",
+      "desc": "With the rings set true, the planet arms have stopped in a deliberate scatter. From one vantage, they are not a scatter at all.",
+      "hints": [
+        "The arms stopped in a pattern. Patterns have a viewpoint.",
+        "The star map under the base says where to stand: east of the column, looking slightly down.",
+        "Orbit to the orrery's right side, a little above level. Hold when the arms form the constellation."
+      ]
+    },
+    {
+      "id": "planet_half_b",
+      "type": "item",
+      "requires": ["constellation"],
+      "name": "Hemisphere of iron",
+      "desc": "The constellation chimed, and the column's crown irised open: the planet's other half, dark iron, threaded to match."
+    },
+    {
+      "id": "seventh_planet",
+      "type": "combine",
+      "from": ["planet_half_a", "planet_half_b"],
+      "requires": ["planet_half_a", "planet_half_b"],
+      "name": "The seventh wanderer",
+      "desc": "Jade and iron thread together into one small, heavy world.",
+      "hints": [
+        "You hold two halves of the same thing.",
+        "Both hemispheres are threaded at the equator.",
+        "Select one hemisphere in your inventory, then tap the other. Screw them together."
+      ]
+    },
+    {
+      "id": "empty_armature",
+      "type": "mechanism",
+      "kind": "open",
+      "item": "seventh_planet",
+      "requires": ["seventh_planet", "plaque", "constellation"],
+      "name": "The empty claw",
+      "desc": "The seventh armature's empty claw, waiting thirty years for its planet.",
+      "hints": [
+        "The plaque said it from the start: six counted, a seventh heard.",
+        "One armature ends in an empty claw, sized for the world in your hand.",
+        "Select the seventh wanderer and tap the empty claw. Give the orrery its missing planet."
+      ]
+    }
+  ]
+}

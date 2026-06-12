@@ -1,0 +1,143 @@
+{
+  "id": "musicbox",
+  "title": "The Music Box",
+  "goal": "final_winder",
+  "seed": 1873,
+  "story": {
+    "title": "Fragment I — The First Mechanism",
+    "text": "Inside, beneath the silent comb, a folded note in a fine copperplate hand: 'My first mechanism, built the winter Elise was born. I taught it her lullaby. A song, once wound into brass, outlives the hand that wound it. — A.V., Clockmaker.' The tune plays on, but the workshop it was built in has stood empty for thirty years."
+  },
+  "nodes": [
+    {
+      "id": "lid_engraving",
+      "type": "clue",
+      "requires": [],
+      "name": "Lid engraving",
+      "desc": "A rose engraved across the lid — but only half of it. The stem and thorns continue somewhere on the body, severed at the seam. Beneath, a monogram: A.V."
+    },
+    {
+      "id": "side_panel",
+      "type": "mechanism",
+      "kind": "slide",
+      "requires": [],
+      "name": "Side panel",
+      "desc": "A seam in the walnut grain, slightly proud of the surface. It slides.",
+      "hints": [
+        "The wood grain on the right side doesn't quite match.",
+        "One of the side panels isn't fixed — try pushing it along the grain.",
+        "Drag the right-hand panel toward the back of the box. It slides open."
+      ]
+    },
+    {
+      "id": "winding_key",
+      "type": "item",
+      "requires": ["side_panel"],
+      "name": "Winding key",
+      "desc": "A brass winding key, worn bright with use, resting in a felt-lined recess."
+    },
+    {
+      "id": "winding_socket",
+      "type": "mechanism",
+      "kind": "apply",
+      "item": "winding_key",
+      "requires": ["winding_key"],
+      "name": "Winding socket",
+      "desc": "A square brass socket set into the front face. Something fits here.",
+      "hints": [
+        "The box is silent. Boxes like this need winding.",
+        "You found a key. There's a socket on the front face shaped for it.",
+        "Select the winding key in your inventory, then tap the square socket on the front."
+      ]
+    },
+    {
+      "id": "drum_pins",
+      "type": "clue",
+      "requires": ["winding_socket"],
+      "name": "Turning drum",
+      "desc": "Through the glass window the wound drum turns. The pins pass in deliberate groups: three together... one alone... then four. 3 — 1 — 4."
+    },
+    {
+      "id": "front_flap",
+      "type": "mechanism",
+      "kind": "slide",
+      "requires": ["winding_socket"],
+      "name": "Front flap",
+      "desc": "A thin brass flap below the socket, freed by the winding mechanism's movement.",
+      "hints": [
+        "Winding the box loosened something on the front.",
+        "The brass flap under the socket is no longer locked — it moves.",
+        "Drag the brass flap below the winding socket downward to reveal the dials."
+      ]
+    },
+    {
+      "id": "tumbler_dials",
+      "type": "mechanism",
+      "kind": "dial",
+      "code": [3, 1, 4],
+      "codeClues": ["drum_pins"],
+      "requires": ["front_flap", "drum_pins"],
+      "name": "Tumbler dials",
+      "desc": "Three numbered brass dials behind the flap, stiff with age.",
+      "hints": [
+        "The box already told you its number — you heard it as much as saw it.",
+        "Watch the drum through the glass: the pins pass in counted groups.",
+        "Set the dials to 3 — 1 — 4, the pin groupings on the drum."
+      ]
+    },
+    {
+      "id": "silver_crank",
+      "type": "item",
+      "requires": ["tumbler_dials"],
+      "name": "Silver crank",
+      "desc": "A slender silver crank, too short to grip — its end is threaded for a handle."
+    },
+    {
+      "id": "split_rose",
+      "type": "mechanism",
+      "kind": "alignment",
+      "requires": ["lid_engraving"],
+      "target": [0, 0.55, 1],
+      "name": "The split rose",
+      "desc": "The severed rose engraving. From exactly the right vantage, the halves should meet.",
+      "hints": [
+        "The engraved rose is cut in half by the lid seam. Severed things can be rejoined.",
+        "Orbit the box until the lid half and body half of the rose line up — somewhere high and in front.",
+        "Look down at the front of the box from above, dead-on. Hold steady when the rose glows whole."
+      ]
+    },
+    {
+      "id": "ebony_grip",
+      "type": "item",
+      "requires": ["split_rose"],
+      "name": "Ebony grip",
+      "desc": "A small drawer sprang open beneath the rose. Inside: a turned ebony handle, threaded at one end."
+    },
+    {
+      "id": "crank_assembly",
+      "type": "combine",
+      "from": ["silver_crank", "ebony_grip"],
+      "requires": ["silver_crank", "ebony_grip"],
+      "name": "Assembled crank",
+      "desc": "The ebony grip threads onto the silver crank. It sits in the hand like it was always one piece.",
+      "hints": [
+        "Two of the things you're carrying are unfinished without each other.",
+        "The crank is threaded. So is the grip.",
+        "In your inventory, select the silver crank, then tap the ebony grip to assemble them."
+      ]
+    },
+    {
+      "id": "final_winder",
+      "type": "mechanism",
+      "kind": "open",
+      "item": "crank_assembly",
+      "requires": ["crank_assembly", "tumbler_dials", "split_rose"],
+      "name": "Lid crank port",
+      "desc": "A hexagonal port on the lid's edge. The last turn.",
+      "hints": [
+        "Everything is unlocked. The lid still wants one deliberate gesture.",
+        "There's a hexagonal port on the edge of the lid, sized for a crank.",
+        "Select the assembled crank and tap the port on the lid's edge. Turn it open."
+      ]
+    }
+  ]
+}

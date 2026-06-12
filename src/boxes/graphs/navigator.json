@@ -1,0 +1,129 @@
+{
+  "id": "navigator",
+  "title": "The Navigator's Chest",
+  "goal": "chest_lock",
+  "seed": 4417,
+  "story": {
+    "title": "Fragment III — The Honest Sky",
+    "text": "Coiled inside the chest, a letter sealed with wax, never sent: 'Brother — you asked where a man goes to hear the sky. Your charts found it years ago: the quiet latitude where the needle forgets north. I have built my listening engine and I am taking it there. If I am right, you will know, because I will not come back. Keep the shop locked. Tell Elise the lullaby was always hers. — A.' The chest smells of salt, though it has never left the workshop."
+  },
+  "nodes": [
+    {
+      "id": "brass_plate",
+      "type": "clue",
+      "requires": [],
+      "name": "Brass nameplate",
+      "desc": "'MERIDIAN — built for Capt. T. Vance by his brother.' The clockmaker's hand, unmistakably — the same copperplate as the music box note."
+    },
+    {
+      "id": "keel_panel",
+      "type": "mechanism",
+      "kind": "slide",
+      "requires": [],
+      "name": "Keel trim",
+      "desc": "The wooden trim along the chest's keel line sits a hair's breadth proud.",
+      "hints": [
+        "Shipwrights hide things along the keel.",
+        "The trim strip along the bottom edge isn't nailed — it slides like a hatch batten.",
+        "Drag the keel trim toward the stern. It runs in a hidden groove."
+      ]
+    },
+    {
+      "id": "compass_needle",
+      "type": "item",
+      "requires": ["keel_panel"],
+      "name": "Compass needle",
+      "desc": "A blued-steel compass needle on a jeweled pivot cap — but it hangs lifeless, unmagnetized."
+    },
+    {
+      "id": "knot_count",
+      "type": "clue",
+      "requires": ["keel_panel"],
+      "name": "Knotted cord",
+      "desc": "Coiled behind the keel panel, a log line with knots worked in groups. You count the last group twice to be sure: five."
+    },
+    {
+      "id": "latitude_marks",
+      "type": "clue",
+      "requires": [],
+      "name": "Scrimshaw lid",
+      "desc": "Scrimshawed into the lid's whalebone inlay, a coastline crossed by one heavy line, labeled in a careful hand: 47°."
+    },
+    {
+      "id": "sextant_dials",
+      "type": "mechanism",
+      "kind": "dial",
+      "code": [4, 7, 5],
+      "codeClues": ["latitude_marks", "knot_count"],
+      "requires": ["latitude_marks", "knot_count"],
+      "name": "Sextant drums",
+      "desc": "Three numbered sextant drums set into the chest's face, stiff on their worm gears.",
+      "hints": [
+        "A navigator fixes position by latitude and speed.",
+        "The scrimshaw gives degrees; the log line gives knots. Read them in that order.",
+        "Set the drums to 4 — 7 — 5: latitude 47, five knots."
+      ]
+    },
+    {
+      "id": "lodestone",
+      "type": "item",
+      "requires": ["sextant_dials"],
+      "name": "Lodestone",
+      "desc": "The drums clunked and a small bay opened: a lodestone in a brass cage, tugging faintly at its hinges."
+    },
+    {
+      "id": "true_compass",
+      "type": "combine",
+      "from": ["compass_needle", "lodestone"],
+      "requires": ["compass_needle", "lodestone"],
+      "name": "Trued needle",
+      "desc": "Stroked along the lodestone, the dead needle wakes — it swings hard and settles, pointing with intent.",
+      "hints": [
+        "A needle is only a compass once something teaches it north.",
+        "Lodestone magnetizes steel. You're carrying both.",
+        "Select the compass needle, then tap the lodestone. Stroke it to life."
+      ]
+    },
+    {
+      "id": "binnacle",
+      "type": "mechanism",
+      "kind": "apply",
+      "item": "true_compass",
+      "requires": ["true_compass"],
+      "name": "Empty binnacle",
+      "desc": "A brass binnacle dome atop the chest, its pivot bare.",
+      "hints": [
+        "The dome on the lid is a compass housing with no compass.",
+        "Your trued needle fits the binnacle's pivot.",
+        "Select the trued needle and tap the binnacle dome on the lid."
+      ]
+    },
+    {
+      "id": "rose_bearing",
+      "type": "mechanism",
+      "kind": "alignment",
+      "requires": ["binnacle"],
+      "target": [-0.8, 0.25, 0.55],
+      "name": "The needle's bearing",
+      "desc": "The needle points off the port bow. Engraved rigging lines on lid and hull almost — almost — make a ship.",
+      "hints": [
+        "The needle isn't decoration now. Follow where it points.",
+        "Sight along the needle's bearing, from off the port bow, just above the waterline.",
+        "Orbit to the chest's front-left, slightly raised, looking back along the needle. Hold when the engraved ship assembles."
+      ]
+    },
+    {
+      "id": "chest_lock",
+      "type": "mechanism",
+      "kind": "open",
+      "requires": ["rose_bearing", "brass_plate"],
+      "name": "The hasp",
+      "desc": "The hasp has lifted a finger's width, breathing. It only wants to be opened.",
+      "hints": [
+        "Nothing holds the lid now but habit.",
+        "The hasp on the front has sprung loose.",
+        "Tap the open hasp to lift the lid."
+      ]
+    }
+  ]
+}
