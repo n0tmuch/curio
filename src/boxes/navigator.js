@@ -136,8 +136,9 @@ export function buildNavigator() {
     g.font = `${s * 0.11}px Georgia`;
     g.fillText('47°', s * 0.78, s * 0.24);
   });
-  scrim.mesh.rotation.x = -Math.PI / 2 + 0.32;
-  scrim.mesh.position.set(0.28, 0.42, D / 2 - 0.42);
+  // tangent to the dome: point at 40° from vertical on the front slope
+  scrim.mesh.rotation.x = -0.873;
+  scrim.mesh.position.set(0.28, 0.35, 0.157);
   lidPivot.add(scrim.mesh);
   engravings.push(scrim);
   trySwapTexture('navigator-panel.png', scrim.mat, { emissive: true });
@@ -252,8 +253,9 @@ export function buildNavigator() {
   hullEngr.mesh.position.set(-0.42, 0.32, D / 2 + 0.004);
   group.add(hullEngr.mesh);
   const sailEngr = engravingPlane(0.45, 0.3, riggingHalf(false));
-  sailEngr.mesh.rotation.x = -Math.PI / 2 + 0.36;
-  sailEngr.mesh.position.set(-0.42, 0.38, D / 2 - 0.5);
+  // tangent to the dome at 45° on the front slope
+  sailEngr.mesh.rotation.x = -0.785;
+  sailEngr.mesh.position.set(-0.42, 0.323, 0.128);
   lidPivot.add(sailEngr.mesh);
   reg('rose_bearing', { meshes: [], align: { glow: [hullEngr, sailEngr] } });
 

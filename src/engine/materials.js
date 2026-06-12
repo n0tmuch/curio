@@ -169,8 +169,13 @@ export function digitStripTexture(size = 512) {
   return tex;
 }
 
-/** Rounded-edge box via extrude bevel; the workhorse for casework. */
-export function caseGeometry(w, h, d, r = 0.03) {
+/** Rounded-edge box via extrude bevel; the workhorse for casework.
+ *  The bevel EXPANDS the cross-section by bevelSize, so the shape is drawn
+ *  smaller by r all round — the finished body spans exactly w × h × d and
+ *  parts placed at ±w/2 / ±d/2 sit flush on its surface. */
+export function caseGeometry(w0, h, d0, r = 0.03) {
+  const w = w0 - 2 * r;
+  const d = d0 - 2 * r;
   const shape = new THREE.Shape();
   const x = -w / 2, y = -d / 2;
   shape.moveTo(x + r, y);

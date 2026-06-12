@@ -283,7 +283,7 @@ export function buildMusicBox() {
   // ---- hex crank port on the lid edge (final open)
   const port = shadow(new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.05, 6), brass.clone()));
   port.rotation.x = Math.PI / 2;
-  port.position.set(0.55, 0.06, D / 2 + 0.02);
+  port.position.set(0.55, 0.06, D / 2 + 0.53); // proud of the lid's front face
   lidPivot.add(port);
   reg('final_winder', { meshes: [port] });
 

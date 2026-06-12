@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0 — 2026-06-11
+- Generated art installed (owner, via Gemini/Nano Banana Pro): 3 panel decals, 3 story cards, title hero — hot-swapped over procedural versions.
+- Fixed caseGeometry bevel expansion: bodies were 0.08 wider/deeper than requested, burying flush-mounted parts (side decals, rose-front engraving, brass trim, sextant housing) inside the wood — and the Music Box's final crank port inside the lid, untappable.
+- Navigator: scrimshaw + sail engravings now sit tangent to the lid dome instead of floating above it.
+
 ## 0.3.1 — 2026-06-11
 - Docs: record live Pages URL in CLAUDE.md. MVP is live.
 
