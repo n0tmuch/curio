@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 — 2026-06-11
+- Full playable MVP: Three.js stage (warm key light, dust motes, vignette + DoF, ACES), inertial orbit camera with eased detail views, generic box runtime (taps, slide-drag panels, ratchet dials, item pickup/apply/combine, viewpoint-alignment lock with progress ring).
+- Procedural geometry for all three boxes; engraved decals glow brighter per solved mechanism.
+- Tone.js audio: seeded per-box music-box tune, +1 instrument layer per solved mechanism, full song on opening; synthesized foley (clunk/click/slide/ratchet/chime/pickup); clock-tick room tone; mute.
+- UI: title screen, shelf trophy scene, parchment clue/story/hint cards, 6-slot inventory with combine, completion card with clipboard share + 0-hint badge, hidden feel panel (` or triple-tap corner) with A/B/C variants.
+- Art hot-swap: assets/gen/ placeholders + ART-REQUESTS.md (7 prompts; drop-in upgrade, no code change).
+- Browser smoke verification (scripts/verify.mjs): 60fps, clean console, full completion flow.
+
 ## 0.2.0 — 2026-06-11
 - Pure-logic core: puzzle-graph state machine, automated solver/validator, alignment detector (dot-product + 0.5s hold), 6-slot inventory, 3-tier hints, localStorage save store.
 - Puzzle graphs for Music Box (12 steps), Orrery (12), Navigator's Chest (11) — each with alignment, clue-derived dial code, item-combine, hidden sliding panel, story fragment, per-mechanism 3-tier hints.
