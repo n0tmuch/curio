@@ -27,6 +27,7 @@ A tactile escape-room mystery told through mechanical puzzle boxes. Browser-base
 ## Deploy policy
 - [x] Preview every green build: push to main → GitHub Actions runs tests, builds, deploys GitHub Pages
 - Production = the Pages URL (static game; preview and prod are the same surface)
+- Live: https://n0tmuch.github.io/curio/ (repo: github.com/n0tmuch/curio)
 
 ## Session contract
 - [x] Tier 1 (iterative): every turn ships a complete reversible increment; tests gate commits; changelog logs changes

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.1 — 2026-06-11
+- Docs: record live Pages URL in CLAUDE.md. MVP is live.
+
 ## 0.3.0 — 2026-06-11
 - Full playable MVP: Three.js stage (warm key light, dust motes, vignette + DoF, ACES), inertial orbit camera with eased detail views, generic box runtime (taps, slide-drag panels, ratchet dials, item pickup/apply/combine, viewpoint-alignment lock with progress ring).
 - Procedural geometry for all three boxes; engraved decals glow brighter per solved mechanism.
